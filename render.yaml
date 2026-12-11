@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: expedition33-compagnon
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: STEAM_ID
+        value: 76561198181700818
+      - key: STEAM_API_KEY
+        sync: false

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expedition 33 — Compagnon 100 %</title>
+<style>
+:root{--bg:#111316;--panel:#1b1e23;--panel2:#242830;--ink:#f2eee7;--muted:#a9a49c;--gold:#d8b879;--line:#393d44;--green:#92b99a;--red:#d58e83}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#3b3330 0,transparent 45%),var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:30px max(22px,calc((100vw - 1180px)/2));border-bottom:1px solid var(--line);background:#111316cc}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-size:11px;font-weight:700}
+h1{font:500 clamp(28px,5vw,46px)/1.1 Georgia,serif;margin:8px 0}header p{color:var(--muted);margin:8px 0 0}
+main{max-width:1180px;margin:28px auto;padding:0 20px}.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.card{background:linear-gradient(145deg,#22262c,#191c21);border:1px solid var(--line);border-radius:16px;padding:20px}
+.big{font:48px Georgia,serif;color:var(--gold)}.muted{color:var(--muted)}.bar{height:8px;background:#383c43;border-radius:20px;overflow:hidden;margin:12px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,#a88954,var(--gold));width:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#15181d;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{font:25px Georgia;color:var(--gold);display:block}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}button,.tab{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:10px 14px;border-radius:10px;cursor:pointer;font:inherit}button:hover,.tab.active{border-color:var(--gold);color:var(--gold)}button.primary{background:var(--gold);color:#171717;border-color:var(--gold);font-weight:700}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}input,select{background:#15181d;color:var(--ink);border:1px solid var(--line);padding:10px 12px;border-radius:9px;font:inherit}input[type=search]{flex:1;min-width:190px}
+.list{display:grid;gap:8px}.item{display:flex;align-items:flex-start;gap:12px;padding:13px 14px;background:#191c21;border:1px solid var(--line);border-radius:11px}.item.done{opacity:.7}.item input{margin-top:5px;accent-color:#c8a86d}.name{font-weight:650}.desc{font-size:13px;color:var(--muted)}.tag{font-size:11px;color:var(--gold);border:1px solid #66563b;padding:2px 7px;border-radius:30px;white-space:nowrap}
+.notice{padding:14px;border-left:3px solid var(--gold);background:#29251f;color:#d7cdbb;border-radius:8px;margin:14px 0}.hidden{display:none}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.footer{color:var(--muted);font-size:12px;margin:26px 0}.status{padding:12px;border-radius:9px;background:#15181d;border:1px solid var(--line);margin:12px 0}.status.ok{border-color:#58765e}.status.err{border-color:#80534d}.pill{font-size:11px;border:1px solid var(--line);border-radius:20px;padding:3px 8px;color:var(--muted)}
+@media(max-width:720px){.hero,.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body>
+<header><div class="eyebrow">Carnet de complétion · Steam</div><h1>CLAIR OBSCUR<br><span style="color:var(--gold)">EXPEDITION 33</span></h1><p>Ton compagnon de route vers le 100 %.</p></header>
+<main>
+<section class="hero">
+ <div class="card"><div class="eyebrow">Succès Steam</div><div class="big" id="percent">—</div><div class="bar"><span id="globalbar"></span></div><div class="muted" id="countline">Synchronisation non effectuée</div><div class="toolbar" style="margin-top:16px"><button class="primary" id="sync">Actualiser Steam</button><span class="pill" id="syncstate">En attente</span></div></div>
+ <div class="card"><div class="eyebrow">Profil lié</div><h2 style="font:25px Georgia;margin:8px 0">kaithen yuko</h2><div class="muted">SteamID 76561198181700818</div><div class="stats" style="margin-top:16px"><div class="stat"><b id="unlocked">—</b><span class="muted">Débloqués</span></div><div class="stat"><b id="locked">—</b><span class="muted">Verrouillés</span></div><div class="stat"><b id="total">55</b><span class="muted">Total attendu</span></div></div></div>
+</section>
+<nav><button class="tab active" data-tab="steam">Succès Steam</button><button class="tab" data-tab="manual">Checklist personnelle</button><button class="tab" data-tab="about">Configuration</button></nav>
+<section id="steam">
+ <div class="toolbar"><input type="search" id="searchA" placeholder="Rechercher un succès…"><select id="filterA"><option value="all">Tous les succès</option><option value="locked">Verrouillés</option><option value="unlocked">Débloqués</option></select></div>
+ <div id="steammessage" class="status">Clique sur « Actualiser Steam » pour récupérer tes succès. Le premier démarrage du serveur peut prendre environ une minute.</div>
+ <div class="list" id="achievementList"></div>
+</section>
+<section id="manual" class="hidden">
+ <div class="notice">Les validations manuelles sont conservées dans le stockage local de ton navigateur. Elles ne sont pas envoyées à Steam.</div>
+ <h2 style="font:28px Georgia">Gestrals perdus</h2><div class="list" id="gestralList"></div>
+ <h2 style="font:28px Georgia;margin-top:24px">Disques de musique</h2><div class="list" id="recordList"></div>
+ <div class="toolbar" style="margin-top:18px"><button id="export">Exporter ma progression</button><label class="tab" for="importFile">Importer une progression JSON</label><input id="importFile" type="file" accept=".json,application/json" style="display:none"></div>
+</section>
+<section id="about" class="hidden">
+ <div class="card"><div class="eyebrow">État de la connexion</div><p>Jeu : Clair Obscur: Expedition 33 · AppID 1903340</p><p>Profil Steam : 76561198181700818</p><p>La clé API Steam doit être configurée côté serveur dans la variable d'environnement <code>STEAM_API_KEY</code>. Elle ne doit jamais être placée dans le code HTML ni partagée dans cette conversation.</p><div id="health" class="status">Vérification du serveur…</div></div>
+ <div class="notice">Limite importante : Steam fournit les succès, pas l'état de chaque objet ramassé dans ta sauvegarde. Les collectibles, ressources et secrets continueront donc à être validés dans la checklist, sauf si un format de sauvegarde exploitable permet une lecture distincte.</div>
+</section>
+<p class="footer">Version 0.2 · Le serveur ne stocke pas ta clé dans le navigateur. Les cases de checklist restent locales à ton appareil.</p>
+</main>
+<script>
+const gestralNames=Array.from({length:9},(_,i)=>`Gestral perdu ${i+1}`);
+const records=["Alicia","Alicia's Birthday Party","Aline","Aline's Glasshouse","Children of Lumière","Clea","Clea! Don't Pull Your Sister's Hair!","Endless Light","Forlorn","Goblu","Gustave","Honeymoon in Lumière","L'Amour d'une Mère","Le Grand Café de Lumière","Lettre à Maelle","Lights of the Past","Linen and Cotton","Lost Voice","Lumière","Lune","Monoco","Nocturne pour Lumière","Nocturne pour un masque de tristesse","Our Drafts Collide","Our Painted Family","Renoir","Robe de Jour","Révérence","Rêveries dans Paris","Sciel","Un 33 Décembre à Lumière","Until Next Life","Verso"];
+const storeKey="expedition33-manual-v2";let manual=JSON.parse(localStorage.getItem(storeKey)||'{"gestrals":[],"records":[]}');let achievements=[];
+function saveManual(){localStorage.setItem(storeKey,JSON.stringify(manual));renderManual()}
+function manualItem(label,type,i){let done=manual[type].includes(i),el=document.createElement("label");el.className="item"+(done?" done":"");let cb=document.createElement("input");cb.type="checkbox";cb.checked=done;cb.onchange=()=>{manual[type]=cb.checked?[...manual[type],i]:manual[type].filter(x=>x!==i);saveManual()};let name=document.createElement("div");name.className="name";name.textContent=label;el.append(cb,name);return el}
+function renderManual(){let g=document.getElementById("gestralList"),r=document.getElementById("recordList");g.innerHTML="";r.innerHTML="";gestralNames.forEach((x,i)=>g.append(manualItem(x,"gestrals",i)));records.forEach((x,i)=>r.append(manualItem(x,"records",i)))}
+function renderAchievements(){let list=document.getElementById("achievementList");list.innerHTML="";let q=document.getElementById("searchA").value.toLowerCase(),f=document.getElementById("filterA").value;achievements.forEach(a=>{let done=Number(a.achieved)===1,name=a.name||a.apiname||"Succès Steam",desc=a.description||a.apiname||"";if(f==="locked"&&done||f==="unlocked"&&!done||!(name+" "+desc).toLowerCase().includes(q))return;let el=document.createElement("div");el.className="item"+(done?" done":"");let box=document.createElement("div");box.style.flex="1";let n=document.createElement("div");n.className="name";n.textContent=name;let d=document.createElement("div");d.className="desc";d.textContent=desc;box.append(n,d);let tag=document.createElement("span");tag.className="tag";tag.textContent=done?"Débloqué":"Verrouillé";el.append(box,tag);list.append(el)})}
+async function syncSteam(){let btn=document.getElementById("sync"),state=document.getElementById("syncstate"),msg=document.getElementById("steammessage");btn.disabled=true;state.textContent="Connexion…";msg.className="status";msg.textContent="Interrogation de Steam en cours…";try{let res=await fetch("/api/steam/achievements");let data=await res.json();if(!res.ok||!data.ok)throw new Error(data.message||"Erreur de synchronisation");achievements=data.achievements||[];let p=data.total?Math.round(data.unlocked/data.total*100):0;document.getElementById("percent").textContent=p+"%";document.getElementById("globalbar").style.width=p+"%";document.getElementById("countline").textContent=`${data.unlocked} succès débloqués sur ${data.total} · dernière lecture : ${new Date().toLocaleString("fr-FR")}`;document.getElementById("unlocked").textContent=data.unlocked;document.getElementById("locked").textContent=data.locked;document.getElementById("total").textContent=data.total;state.textContent="Synchronisé";msg.className="status ok";msg.textContent="Succès récupérés depuis Steam.";renderAchievements()}catch(e){state.textContent="À configurer";msg.className="status err";msg.textContent=e.message;document.getElementById("percent").textContent="—";}finally{btn.disabled=false}}
+document.getElementById("sync").onclick=syncSteam;document.getElementById("searchA").oninput=renderAchievements;document.getElementById("filterA").onchange=renderAchievements;
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));document.getElementById(b.dataset.tab).classList.remove("hidden");document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b))});
+document.getElementById("export").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(manual,null,2)],{type:"application/json"}));a.href=u;a.download="expedition33-progression.json";a.click();URL.revokeObjectURL(u)};
+document.getElementById("importFile").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.gestrals)||!Array.isArray(x.records))throw 0;manual=x;saveManual();alert("Progression importée.")}catch{alert("Fichier invalide.")}};r.readAsText(f)};
+fetch("/api/health").then(r=>r.json()).then(d=>{let h=document.getElementById("health");h.className="status "+(d.steam_configured?"ok":"err");h.textContent=d.steam_configured?"Serveur prêt : clé Steam configurée.":"Serveur en ligne, mais la clé API Steam reste à ajouter dans les variables d'environnement."}).catch(()=>document.getElementById("health").textContent="Serveur indisponible.");
+renderManual();
+</script></body></html>
